@@ -1,1 +1,1 @@
-exports.farewell = (name) => `Goodbye, ${name}!`;
+exports.farewell = (name = 'friend') => `Goodbye, ${name}!`;
