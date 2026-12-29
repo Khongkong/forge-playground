@@ -1,0 +1,5 @@
+{
+  "name": "forge-playground",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
