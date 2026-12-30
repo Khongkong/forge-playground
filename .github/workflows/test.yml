@@ -1,0 +1,13 @@
+name: test
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test
+      - name: Fail on marker
+        run: "! grep -rn FORCE_CI_FAIL --include='*.js' ."
