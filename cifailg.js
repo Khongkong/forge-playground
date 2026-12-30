@@ -1,1 +1,1 @@
-// FORCE_CI_FAIL
+module.exports = () => "cifailg";
