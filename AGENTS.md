@@ -6,8 +6,8 @@
 
 ## Tests
 
-- Run `node --test`. It must pass without `npm ci`, so files under `tests/` may only import Node's own modules and files that do the same: not `server/app.js`, not `.vue` files.
-- Put logic in `shared/`, `server/store.js` or `web/src/view.js`, where it can be tested this way. Keep `server/app.js` and the `.vue` files thin.
+- Run `node --test`. The packages in `package-lock.json` are installed, so tests may use them.
+- Put logic in `shared/`, `server/store.js` or `web/src/view.js`, where it is easy to test. Keep `server/app.js` and the `.vue` files thin.
 - A change to the HTTP API also needs a test in `e2e/api.spec.js`. CI runs it, together with the build.
 - Every change of behaviour comes with a test.
 

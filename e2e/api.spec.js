@@ -1,4 +1,4 @@
-/** The HTTP API. Needs `npm ci`; `npm test` leaves it out, `npm run test:api` runs it. */
+/** The HTTP API. `npm test` leaves it out, `npm run test:api` runs it. */
 
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
