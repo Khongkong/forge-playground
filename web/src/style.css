@@ -31,5 +31,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .todo + .todo { border-top: 1px solid var(--line); }
 .title { overflow-wrap: anywhere; }
 .done .title { color: var(--muted); text-decoration: line-through; }
+.tag { color: var(--muted); font-size: 0.875rem; }
+.tag.high, .tag.today { color: var(--accent); font-weight: 600; }
+.tag.overdue { color: var(--alert); font-weight: 600; }
 .error { color: var(--alert); }
 .empty { color: var(--muted); }
