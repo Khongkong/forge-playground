@@ -1,5 +1,8 @@
 name: test
-on: pull_request
+on:
+  pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -8,6 +11,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: node --test
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Before the packages: these tests must work without them.
+      - run: npm test
       - name: Fail on marker
         run: "! grep -rn FORCE_CI_FAIL --include='*.js' ."
+      - run: npm ci --ignore-scripts
+      - run: npm run test:api
